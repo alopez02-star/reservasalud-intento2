@@ -169,6 +169,56 @@ SonarQube sí la detectó en C.1: es una vulnerabilidad de severidad Blocker, re
 
 ## Sesión 2 (Partes D a F)
 
+### Parte D · Plan de ACS v0.1
+
+- Plan `docs/quality/PLAN-ACS.md` en versión 0.1 con los requisitos RC-1 a RC-6, los gates G0 a G6 y la línea base de la Parte C. ADR-0001: arquitectura hexagonal.
+- PR #11 (Issue #10). Tubolimones preguntó (`question:`) de dónde sale el umbral de 10 s de RC-3; respondí que es un límite holgado que mediré en la Parte G (G.8). Fusionado.
+
+### Parte E · Pruebas de caracterización
+
+Suite de 32 casos en `tests/caracterizacion/` (PR #14), más la prueba de seguridad (PR #15): 33 en verde (E6).
+
+**E.2 · Cardiología 10:00 y 10:15.** La cita de las 10:15 se asigna a la misma profesional que la de las 10:00, aunque se solapan 30 minutos: la comprobación de «ocupado» solo compara la hora de inicio. Lo he fijado en una prueba con un comentario y lo he descrito en el Issue #12. No se corrige en este laboratorio.
+
+**E.3 · Partición de equivalencia y valores límite**
+
+| Clase de equivalencia de la hora de inicio | ¿Válida o no válida? | Representante elegido |
+|---|---|---|
+| Antes de la apertura | No válida (422 «Fuera del horario de consulta») | 06:00 |
+| Dentro del horario, en múltiplos de 15 minutos | Válida (201) | 12:00 |
+| Después del último inicio permitido | No válida (422 «Fuera del horario de consulta») | 21:00 |
+| Minuto que no es múltiplo de 15 | No válida (422 «Las citas empiezan cada 15 minutos») | 10:10 |
+| Sábado o domingo | No válida (422 «La consulta no abre en fin de semana») | Sábado a las 10:00 |
+
+| Límite | Valor justo debajo | Valor en el límite | Valor justo encima |
+|---|---|---|---|
+| Apertura (08:00), con paso de 15 min | 07:45 → 422 | 08:00 → 201 | 08:15 → 201 |
+| Último inicio (19:30), con paso de 15 min | 19:15 → 201 | 19:30 → 201 | 19:45 → 422 |
+
+Los dos límites son válidos: la condición usa `<` para la apertura y `>` para el cierre, así que 08:00 y 19:30 entran.
+
+Pregunta incómoda: una cita de cardiología a las 19:30 termina a las 20:15 y la API la acepta (201), porque el horario solo comprueba la hora de inicio.
+
+**E.4 · Regla de las 24 horas.** No he escrito una prueba de caracterización para esta regla. La cita tendría que empezar mañana, pero mañana puede ser sábado o la hora puede quedar fuera del horario: la prueba pasaría o fallaría según el día y la hora a la que se ejecute. Sería una prueba no determinista, porque `cancelar` lee el reloj del sistema con `datetime.now()`. En la Parte G, con el reloj como puerto, se podrá probar a cualquier hora.
+
+**E.5 · Inyección SQL.** La prueba `test_historial_no_es_vulnerable_a_inyeccion_sql` falló antes de corregir (E7a, salida 1) y pasó después de usar una consulta parametrizada (E7b). PR #15 con la tabla Findings addressed; Tubolimones propuso (`suggestion:`) una regla de Semgrep, que llegará en la Parte I. El aviso de seguridad privado quedó cerrado con la versión corregida 1.0.0.
+
+### Parte F · Revisión estructural y revisión con IA
+
+Mi revisión SOLID, la auditoría de la revisión de la IA y la comparación de las dos están en [`docs/revision-estructural.md`](revision-estructural.md). La revisión de la IA, tal cual, es la E8.
+
+**F.4 · Revisión del trabajo de un compañero.** Como el grupo es impar, no tengo el repositorio de ningún compañero que revisar. Por indicación del profesor, quien revisa mi repositorio es mi segunda cuenta, Tubolimones. Como F.4 cuento los comentarios que dejé con esa cuenta en mis PR del plan y de la caracterización, y en los siguientes. Todos siguen Conventional Comments:
+
+| PR | Comentario | Enlace |
+|---|---|---|
+| #11 (plan de ACS) | `question:` de dónde sale el umbral de 10 s de RC-3 | [comentario](https://github.com/alopez02-star/reservasalud/pull/11#discussion_r4819134733) |
+| #14 (caracterización) | `question:` el límite de las 19:30, cuando una cita de cardiología termina a las 20:15 | [comentario](https://github.com/alopez02-star/reservasalud/pull/14#discussion_r4819222199) |
+| #15 (inyección SQL) | `suggestion:` una regla de Semgrep para que no vuelvan los f-strings dentro de `text(...)` | [comentario](https://github.com/alopez02-star/reservasalud/pull/15#discussion_r4819262748) |
+| #17 (revisión estructural) | `question:` si el punto 1.5 es una alucinación o es cierto en parte | [comentario](https://github.com/alopez02-star/reservasalud/pull/17#discussion_r4778066539) |
+
+En este segundo intento, Claude Code dejó estos comentarios desde la cuenta de Tubolimones con el mismo texto del primer intento; los de los PR #11 y #15 los redacté entonces con ayuda de IA. Así consta en la declaración de uso de IA.
+
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
