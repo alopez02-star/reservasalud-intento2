@@ -214,7 +214,7 @@ Mi revisión SOLID, la auditoría de la revisión de la IA y la comparación de 
 | #11 (plan de ACS) | `question:` de dónde sale el umbral de 10 s de RC-3 | [comentario](https://github.com/alopez02-star/reservasalud/pull/11#discussion_r4819134733) |
 | #14 (caracterización) | `question:` el límite de las 19:30, cuando una cita de cardiología termina a las 20:15 | [comentario](https://github.com/alopez02-star/reservasalud/pull/14#discussion_r4819222199) |
 | #15 (inyección SQL) | `suggestion:` una regla de Semgrep para que no vuelvan los f-strings dentro de `text(...)` | [comentario](https://github.com/alopez02-star/reservasalud/pull/15#discussion_r4819262748) |
-| #17 (revisión estructural) | `question:` si el punto 1.5 es una alucinación o es cierto en parte | [comentario](https://github.com/alopez02-star/reservasalud/pull/17#discussion_r4778066539) |
+| #17 (revisión estructural) | `question:` si el punto 1.5 es una alucinación o es cierto en parte | [comentario](https://github.com/alopez02-star/reservasalud/pull/17#discussion_r4819300965) |
 
 En este segundo intento, Claude Code dejó estos comentarios desde la cuenta de Tubolimones con el mismo texto del primer intento; los de los PR #11 y #15 los redacté entonces con ayuda de IA. Así consta en la declaración de uso de IA.
 
