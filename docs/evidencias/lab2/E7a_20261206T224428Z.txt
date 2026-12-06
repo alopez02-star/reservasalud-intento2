@@ -1,0 +1,42 @@
+== EVIDENCIA E7a · alumno=E041 · repo=alopez02-star/reservasalud · rama=fix/inyeccion-historial · commit=18f9a77 · hora=2026-12-06T22:44:28Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL en rojo antes de corregir
+== ORDEN: pytest -m caracterizacion -k inyeccion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /srv/lab/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /srv/lab/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.9, cov-7.1.0, anyio-4.16.0
+collecting ... collected 33 items / 32 deselected / 1 selected
+
+tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_historial_no_es_vulnerable_a_inyeccion_sql ________________
+
+cliente = <starlette.testclient.TestClient object at 0x7e5fbbb31a30>
+
+    def test_historial_no_es_vulnerable_a_inyeccion_sql(cliente):
+        cliente.post("/citas", json=solicitud(telefono="+34600111222"))
+        r = cliente.get("/pacientes/x' OR '1'='1/citas")
+        assert r.status_code == 200
+>       assert r.json() == []
+E       AssertionError: assert [{'id': 1, 'p...:00:00', ...}] == []
+E         
+E         Left contains one more item: {'id': 1, 'profesional': 'Dr. Pablo Santos', 'especialidad': 'dermatologia', 'inicio': '2026-12-14T10:00:00', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/caracterizacion/test_seguridad.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql
+======================= 1 failed, 32 deselected in 2.53s =======================
+
+== CÓDIGO DE SALIDA: 1
