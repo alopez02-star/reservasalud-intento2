@@ -96,6 +96,19 @@ navegador / curl --> main.py --> ServicioCitas ==> PostgreSQL      (create_engin
 
 Las flechas del navegador a `main.py` y de `main.py` a `ServicioCitas` son Python puro y van en negro.
 
+### Parte C · Diagnóstico
+
+**C.1 · SonarQube Cloud, línea base de `main`** (proyecto `alopez02-star_reservasalud`, código nuevo: Previous version; E4)
+
+| Medida | Valor | Qué me dice |
+|---|---|---|
+| Lines of Code | 431 | El proyecto es pequeño: cualquier cifra de deuda hay que leerla en relación con ese tamaño. |
+| Maintainability rating y número de issues | A; 35 issues (28 de mantenibilidad y 7 de seguridad) | La nota A engaña: 27 de los 28 son de los scripts de shell del laboratorio; en el código Python solo hay uno, y es crítico (complejidad cognitiva 18 en `reservar`, máximo 15). |
+| Technical Debt | 89 min (1 h 29 min) | Lo que SonarQube estima que costaría corregir los problemas de mantenibilidad. |
+| Technical Debt Ratio | 0,7 % | Deuda frente al coste estimado de escribir el código de nuevo; por debajo del 5 % da la nota A. |
+| Security issues y Security Hotspots | 7 vulnerabilidades (3 bloqueantes) y 0 hotspots | Las bloqueantes son la inyección SQL en `historial()` y la contraseña de PostgreSQL escrita en `compose.yaml` y en `servicio_citas.py`. Que la nota de mantenibilidad sea A no dice nada de la seguridad. |
+| Duplications | 0,0 % | No hay código copiado y pegado. |
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
