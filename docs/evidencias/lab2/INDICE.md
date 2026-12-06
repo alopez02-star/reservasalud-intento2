@@ -5,4 +5,4 @@
 | E1 | Versiones del equipo | [E1_20261206T213739Z.txt](E1_20261206T213739Z.txt) | `1683a1c` | [PR #5](https://github.com/alopez02-star/reservasalud/pull/5) |
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261206T213739Z.txt](E2_20261206T213739Z.txt) | `0715d2e` | [PR #5](https://github.com/alopez02-star/reservasalud/pull/5) |
 | E2b | Ruleset activo en el repositorio | [E2b_20261206T213741Z.txt](E2b_20261206T213741Z.txt) | `1683a1c` | [PR #5](https://github.com/alopez02-star/reservasalud/pull/5) |
-| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261206T214821Z.txt](E3_20261206T214821Z.txt) | `fe70600` |  |
+| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261206T214821Z.txt](E3_20261206T214821Z.txt) | `fe70600` | [PR #7](https://github.com/alopez02-star/reservasalud/pull/7) |
