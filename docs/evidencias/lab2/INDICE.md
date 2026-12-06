@@ -11,3 +11,4 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261206T224428Z.txt](E7a_20261206T224428Z.txt) | `18f9a77` | [PR #15](https://github.com/alopez02-star/reservasalud/pull/15) |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261206T224441Z.txt](E7b_20261206T224441Z.txt) | `18f9a77` | [PR #15](https://github.com/alopez02-star/reservasalud/pull/15) |
 | E6 | Suite de caracterización completa en verde | [E6_20261206T224442Z.txt](E6_20261206T224442Z.txt) | `18f9a77` | [PR #15](https://github.com/alopez02-star/reservasalud/pull/15) |
+| E8 | Revisión de la IA tal cual (chat, Claude Code) y su auditoría en `docs/revision-estructural.md` | [E8_revision-ia.md](E8_revision-ia.md) | `8e4bf62` | [PR #17](https://github.com/alopez02-star/reservasalud/pull/17) |
