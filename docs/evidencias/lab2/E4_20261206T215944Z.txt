@@ -1,0 +1,6 @@
+== EVIDENCIA E4 · alumno=E041 · repo=alopez02-star/reservasalud · rama=docs/diagnostico-parte-c · commit=47d73c9 · hora=2026-12-06T21:59:44Z
+== QUÉ DEMUESTRA: Línea base de SonarQube Cloud en main
+== ORDEN: curl -s https://sonarcloud.io/api/measures/component?component=alopez02-star_reservasalud&metricKeys=ncloc,sqale_index,sqale_debt_ratio,sqale_rating,vulnerabilities,security_hotspots,duplicated_lines_density
+
+{"component":{"id":"AaJNXhvO41ThnBdV8Huu","key":"alopez02-star_reservasalud","name":"reservasalud","qualifier":"TRK","measures":[{"metric":"duplicated_lines_density","value":"0.0","bestValue":true},{"metric":"ncloc","value":"431"},{"metric":"vulnerabilities","value":"7","bestValue":false},{"metric":"sqale_debt_ratio","value":"0.7","bestValue":false},{"metric":"security_hotspots","value":"0","bestValue":true},{"metric":"sqale_index","value":"89","bestValue":false},{"metric":"sqale_rating","value":"1.0","bestValue":true}]}}
+== CÓDIGO DE SALIDA: 0
